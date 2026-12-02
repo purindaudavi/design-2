@@ -898,3 +898,12 @@ button { cursor: pointer; }
 .siteFooter .footerBottom a:hover { color: #fff; }
 .siteFooter :focus-visible { outline: 2px solid #a9c9e6; outline-offset: 3px; }
 @media (max-width: 720px) { .siteFooter .footerBottom { align-items: flex-start; } }
+
+/* FAQ (Dec 2026 design): a quiet sentence-case label with a small band square, a bit more air
+   above the list, and darker answer text that is easier to read. */
+.faqIntro .eyebrow { font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.faqIntro .eyebrow::before { width: 10px; height: 10px; flex: 0 0 auto; border-radius: 2px; background: var(--sp-accent); content: ""; }
+.faqIntro { margin-bottom: 48px; }
+.faqIntro h2 { margin: 16px 0; }
+.faqIntro p, .faqAnswer p, .faqHelp p { color: #3e4b5d; }
+.faqHelp { padding-top: 32px; }

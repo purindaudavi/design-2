@@ -75,31 +75,31 @@ const resources = [
 const faqs = [
   {
     question: "What is Destination Management System?",
-    answer: "DMS is designed to bring hotel reservations, rooms, rates and channel operations into one connected workspace. This preview shows how room mapping, inventory reviews and channel bookings fit into your property's daily workflow."
+    answer: "DMS is a cloud property management system for independent hotels. Rooms and rates, reservations, the front desk, housekeeping, invoices, reports and the channel manager all work in one workspace."
   },
   {
-    question: "How does channel management work with the PMS?",
-    answer: "The workflow starts by matching your PMS room types and rate plans to their channel equivalents. Your team can then review availability, update status and imported reservations with the relevant property context attached."
+    question: "How does the channel manager work with the PMS?",
+    answer: "You match your room types and rate plans to each channel once. After that, availability and rates go out from DMS, and channel bookings arrive in the same reservation list your front desk already uses."
   },
   {
     question: "Can I connect Booking.com, Agoda and Expedia?",
-    answer: "Booking.com, Agoda and Expedia are the channels featured in this preview. Connection availability and setup requirements need to be confirmed for your property. During a demo, ask the team to review the channels and accounts you already use."
+    answer: "Yes. Booking.com, Agoda and Expedia connect through the channel manager. During the demo, the team checks your channel accounts and property codes with you."
   },
   {
     question: "What should I prepare before setting up my property?",
-    answer: "Start with your room types, rate plans, inventory sources and existing channel property codes. Having these details ready makes it easier to review the mappings and identify any differences between your PMS and channel listings."
+    answer: "Have your room types, rate plans and each channel's property code ready. With these, the team maps your rooms and rates and points out any differences between DMS and your channel listings."
   },
   {
-    question: "What reservation and performance information is shown?",
-    answer: "The previews show reservation status, booking source, channel identifiers and revision details, alongside a booking-source report comparing reservation counts, booking value and revenue share. Ask for a walkthrough of the information relevant to your team's workflow."
+    question: "What reservation and performance information do I see?",
+    answer: "Every channel booking shows its status, source, channel IDs and revision history. The booking sources report compares reservation count, booking value and revenue share for each channel."
   },
   {
     question: "Does DMS support direct bookings and payments?",
-    answer: "Direct Bookings & Payments is part of the platform direction shown on this page. Confirm the booking flow, supported payment providers and availability with the team before planning your rollout."
+    answer: "Direct bookings and payments are part of DMS. Ask the team which booking flow and payment providers are available for your property."
   },
   {
-    question: "How can I explore DMS for my hotel?",
-    answer: "Use the Request a demo form above to enter your property details and the workflows you want to explore. This website is currently a preview; submitting the form saves the request in this browser only and does not yet send it to the DMS team."
+    question: "How can I see DMS for my hotel?",
+    answer: "Fill in the demo form above with your hotel's details. The team contacts you to set up a walkthrough with your own rooms and channels."
   }
 ];
 
@@ -456,7 +456,7 @@ export default function ChannelManagerLandingPage() {
             
             <h2><span>Prepare your</span><span>property for</span><span>connected distribution</span></h2>
             <p>See how rooms, rates, inventory and reservations can work together inside Destination Management System.</p>
-            <a className="lightButton" href="#request-demo">Join the preview <ArrowRight /></a>
+            <a className="lightButton" href="#request-demo">Request a demo <ArrowRight /></a>
           </div>
           <div className="bannerLaptop">
             <div className="bannerLaptopScreen">
@@ -501,9 +501,9 @@ export default function ChannelManagerLandingPage() {
 
       <section className="faqSection section" id="faq" aria-labelledby="faq-heading">
         <div className="faqIntro">
-          <span className="eyebrow">A LITTLE MORE CLARITY</span>
+          <span className="eyebrow">Questions</span>
           <h2 id="faq-heading">Frequently asked questions</h2>
-          <p>Get to know DMS, your channel connections and the steps to getting started.</p>
+          <p>About DMS, the channel manager and getting your hotel set up.</p>
         </div>
         <div className="faqList">
           {faqs.map(({ question, answer }, index) => (
@@ -528,8 +528,8 @@ export default function ChannelManagerLandingPage() {
           ))}
         </div>
         <div className="faqHelp">
-          <p>Want to see how the pieces fit together?</p>
-          <a href="#features">Explore the modules <ArrowRight aria-hidden="true" /></a>
+          <p>Have a question that isn&rsquo;t here?</p>
+          <a href="#request-demo">Ask the team <ArrowRight aria-hidden="true" /></a>
         </div>
       </section>
 
@@ -560,7 +560,7 @@ function HeroChannelWorkspace() {
         <div className="dashboardInterior">
           <aside className="dashboardSidebar"><strong><img src="/assets/dms-mark.png" alt="" /> DMS</strong>{[{ icon: Building2, name: "Dashboard" }, { icon: Network, name: "Channel Manager" }, { icon: BedDouble, name: "Inventory" }, { icon: CalendarDays, name: "Reservations" }, { icon: BarChart3, name: "Reports" }].map(({ icon: Icon, name }) => <span className={name === "Channel Manager" ? "selected" : ""} key={name}><Icon />{name}</span>)}</aside>
           <div className="dashboardMain"><h3>Channel Management</h3>
-            <table className="channelSampleTable"><thead><tr><th>Channel</th><th>Status</th><th>Rooms</th><th>Rate sync</th></tr></thead><tbody>{[{ name: "Booking.com", initial: "B", rooms: 120 }, { name: "Airbnb", initial: "A", rooms: 85 }, { name: "Expedia", initial: "E", rooms: 100 }, { name: "Agoda", initial: "a", rooms: 78 }].map((channel, index) => <tr key={channel.name}><td><span className={`tableChannelMark channelMark${index}`}>{channel.initial}</span>{channel.name}</td><td><i className="connectedDot" />Connected</td><td>{channel.rooms}</td><td><span className="sampleToggle" aria-label="Enabled in preview" /></td></tr>)}</tbody></table>
+            <table className="channelSampleTable"><thead><tr><th>Channel</th><th>Status</th><th>Rooms</th><th>Rate sync</th></tr></thead><tbody>{[{ name: "Booking.com", initial: "B", rooms: 120 }, { name: "Airbnb", initial: "A", rooms: 85 }, { name: "Expedia", initial: "E", rooms: 100 }, { name: "Agoda", initial: "a", rooms: 78 }].map((channel, index) => <tr key={channel.name}><td><span className={`tableChannelMark channelMark${index}`}>{channel.initial}</span>{channel.name}</td><td><i className="connectedDot" />Connected</td><td>{channel.rooms}</td><td><span className="sampleToggle" aria-label="Enabled" /></td></tr>)}</tbody></table>
             <div className="dashboardSummary"><BarChart3 /><div><span>Total Channel Reservations</span><strong>324 <small>↑ 12%</small></strong></div><div className="dashboardSparkBars" aria-hidden="true">{[20, 32, 29, 45, 56, 70].map((height, index) => <i key={index} style={{ height: `${height}%` }} />)}</div></div>
           </div>
         </div>
@@ -571,7 +571,7 @@ function HeroChannelWorkspace() {
 
 function OperationsPreview() {
   return (
-    <div className="operationsPreview" aria-label="Destination Management System channel workflow preview">
+    <div className="operationsPreview" aria-label="Destination Management System channel activity">
       <div className="previewTopbar"><span /><span /><span /><b>Channel activity</b></div>
       <div className="previewBody">
         <div className="previewSide">

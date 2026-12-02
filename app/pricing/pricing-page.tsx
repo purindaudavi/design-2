@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, BarChart3, BedDouble, Building2, CalendarCheck, Check, ChevronDown, Layers3, Network, ReceiptText, SprayCan, Users } from "lucide-react";
 import { SiteHeader } from "../components/site-header";
+import { SiteFooter } from "../components/site-footer";
 import { CurrencyPicker } from "./currency-picker";
 import { DISPLAY_CURRENCIES, formatDisplayPrice, isDisplayCurrency, type DisplayCurrency } from "./currency";
 import { pricingPlans, type BillingPeriod } from "./plans";
@@ -36,7 +37,7 @@ const faqs = [
   { question: "Do all three plans include the same PMS features?", answer: "Yes. Starter, Growth and Portfolio share the core PMS features listed above. The difference is the number of properties covered by your account: up to 3, 6 or 10." },
   { question: "How does yearly billing work?", answer: "Yearly billing is one payment for 12 months: US$490 for Starter, US$890 for Growth or US$1,290 for Portfolio. That is the cost of 10 monthly payments, giving you two months free each year." },
   { question: "What if I need more properties?", answer: "Choose the tier that covers your total property count. For more than 10 properties, discuss a custom subscription with our team. Plan changes and their billing arrangements are confirmed during setup." },
-  { question: "How do I get started?", answer: "Choose a plan to open the demo form with your selection attached. This website is currently a preview: demo enquiries are saved in your browser only, and no subscription or payment is activated here." }
+  { question: "How do I get started?", answer: "Choose a plan to open the demo form with your selection attached. For now, demo requests are saved in your browser only, and no subscription or payment starts on this website." }
 ];
 
 export function PricingPage() {
@@ -193,13 +194,7 @@ export function PricingPage() {
         ))}</div>
       </section>
 
-      <footer className={styles.footer}>
-        <div className={`section ${styles.footerInner}`}>
-          <a className="brand brandFull" href="/" aria-label="Destination Management System home"><img className="brandFullLogo" src="/assets/dms-full-logo.png" alt="Destination Management System" /></a>
-          <nav aria-label="Footer navigation"><a href="/#features">Features</a><a href="/pricing" aria-current="page">Pricing</a><a href="/#request-demo">Request a demo</a></nav>
-          <span>© 2026 Destination Management System</span>
-        </div>
-      </footer>
+      <SiteFooter page="pricing" />
     </main>
   );
 }
