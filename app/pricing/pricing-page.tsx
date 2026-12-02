@@ -1,10 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, BarChart3, BedDouble, Building2, CalendarCheck, Check, ChevronDown, Layers3, Network, ReceiptText, SprayCan, Users } from "lucide-react";
 import { SiteHeader } from "../components/site-header";
-import { formatPrice, pricingPlans, type BillingPeriod } from "./plans";
+import { CurrencyPicker } from "./currency-picker";
+import { DISPLAY_CURRENCIES, formatDisplayPrice, isDisplayCurrency, type DisplayCurrency } from "./currency";
+import { pricingPlans, type BillingPeriod } from "./plans";
 import styles from "./pricing.module.css";
+
+type ExchangeRates = {
+  base: "USD";
+  rates: Record<DisplayCurrency, number>;
+  updatedAt: string | null;
+  source: "open" | "authenticated";
+};
+
+type ActiveCurrency = {
+  code: DisplayCurrency;
+  rate: number;
+  updatedAt: string | null;
+  source: ExchangeRates["source"] | null;
+};
 
 const features = [
   { icon: CalendarCheck, title: "Reservations & front desk", text: "Bookings, check-ins, departures and in-house room moves." },
@@ -25,11 +41,78 @@ const faqs = [
 
 export function PricingPage() {
   const [billing, setBilling] = useState<BillingPeriod>("monthly");
+  const [activeCurrency, setActiveCurrency] = useState<ActiveCurrency>({ code: "USD", rate: 1, updatedAt: null, source: null });
+  const [currencyLoading, setCurrencyLoading] = useState(false);
+  const [currencyError, setCurrencyError] = useState("");
+  const cachedRates = useRef<{ data: ExchangeRates; fetchedAt: number } | null>(null);
+  const requestId = useRef(0);
+  const activeRequest = useRef<AbortController | null>(null);
   const yearly = billing === "yearly";
+
+  const chooseCurrency = useCallback(async (code: DisplayCurrency) => {
+    const id = ++requestId.current;
+    activeRequest.current?.abort();
+    activeRequest.current = null;
+    setCurrencyError("");
+
+    if (code === "USD") {
+      setActiveCurrency({ code: "USD", rate: 1, updatedAt: null, source: null });
+      setCurrencyLoading(false);
+      try { localStorage.setItem("dms:pricing:currency", "USD"); } catch { /* Storage may be unavailable. */ }
+      return true;
+    }
+
+    setCurrencyLoading(true);
+    try {
+      let data = cachedRates.current && Date.now() - cachedRates.current.fetchedAt < 60 * 60 * 1000
+        ? cachedRates.current.data : null;
+      if (!data) {
+        const controller = new AbortController();
+        activeRequest.current = controller;
+        const timeout = setTimeout(() => controller.abort(), 12000);
+        try {
+          const response = await fetch("/api/exchange-rates", { signal: controller.signal });
+          if (!response.ok) throw new Error("Exchange rates unavailable");
+          const loaded = await response.json() as ExchangeRates;
+          if (loaded.base !== "USD" || !DISPLAY_CURRENCIES.every((currency) =>
+            Number.isFinite(loaded.rates?.[currency]) && loaded.rates[currency] > 0)) {
+            throw new Error("Invalid exchange rates");
+          }
+          data = loaded;
+          cachedRates.current = { data, fetchedAt: Date.now() };
+        } finally {
+          clearTimeout(timeout);
+          if (activeRequest.current === controller) activeRequest.current = null;
+        }
+      }
+      if (id !== requestId.current) return false;
+      setActiveCurrency({ code, rate: data.rates[code], updatedAt: data.updatedAt, source: data.source });
+      try { localStorage.setItem("dms:pricing:currency", code); } catch { /* Storage may be unavailable. */ }
+      return true;
+    } catch {
+      if (id === requestId.current) setCurrencyError("Exchange rates are unavailable right now. Prices remain in the last selected currency.");
+      return false;
+    } finally {
+      if (id === requestId.current) setCurrencyLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("dms:pricing:currency");
+      if (isDisplayCurrency(saved) && saved !== "USD") void chooseCurrency(saved);
+    } catch { /* USD remains selected when storage is unavailable. */ }
+    return () => { requestId.current++; activeRequest.current?.abort(); };
+  }, [chooseCurrency]);
+
+  const displayPrice = (amountUsd: number, monthlyEquivalent = false) =>
+    formatDisplayPrice(amountUsd, activeCurrency.code, activeCurrency.rate, monthlyEquivalent);
 
   return (
     <main className={`siteShell ${styles.page}`} id="top">
-      <SiteHeader page="pricing" />
+      <SiteHeader page="pricing" currencyControl={
+        <CurrencyPicker currency={activeCurrency.code} loading={currencyLoading} error={currencyError} onChoose={chooseCurrency} />
+      } />
       <section className={`section ${styles.hero}`} aria-labelledby="pricing-heading">
         
         <h1 id="pricing-heading">One account.<br /><em>Every property in view.</em></h1>
@@ -41,6 +124,8 @@ export function PricingPage() {
           </div>
           <span className={styles.savingPill}>2 months free yearly <ArrowRight aria-hidden="true" /></span>
         </div>
+        {currencyLoading && <p className={styles.currencyStatus} role="status">Updating displayed prices…</p>}
+        {currencyError && <p className={styles.currencyStatus} role="alert">{currencyError}</p>}
       </section>
 
       <section className={`section ${styles.plansSection}`} aria-label="Subscription plans">
@@ -54,15 +139,15 @@ export function PricingPage() {
               <h2 id={`${plan.id}-heading`}>{plan.name}</h2>
               <p className={styles.planDescription}>{plan.description}</p>
               <div className={styles.priceBlock} aria-live="polite" aria-atomic="true">
-                <div className={styles.price}><strong>{formatPrice(plan[billing])}</strong><span>USD / {yearly ? "year" : "month"}</span></div>
+                <div className={styles.price}><strong>{displayPrice(plan[billing])}</strong><span>{activeCurrency.code} / {yearly ? "year" : "month"}</span></div>
                 <p className={styles.billingDetail}>{yearly
-                  ? `$${(plan.yearly / 12).toFixed(2)}/month equivalent, billed yearly`
+                  ? `${displayPrice(plan.yearly / 12, true)}/month equivalent, billed yearly`
                   : "Per account, billed monthly"}</p>
-                <p className={styles.savings}>{yearly ? `Save ${formatPrice(plan.monthly * 12 - plan.yearly)} each year` : `Or ${formatPrice(plan.yearly)}/year with 2 months free`}</p>
+                <p className={styles.savings}>{yearly ? `Save ${displayPrice(plan.monthly * 12 - plan.yearly)} each year` : `Or ${displayPrice(plan.yearly)}/year with 2 months free`}</p>
               </div>
               <a className={`${index === 1 ? "primaryButton" : "secondaryButton"} ${styles.planCta}`}
-                href={`/?plan=${plan.id}&billing=${billing}#request-demo`} aria-label={`Explore ${plan.name} with ${billing} billing`}>
-                Choose {plan.name} 
+                href={`/?plan=${plan.id}&billing=${billing}&displayCurrency=${activeCurrency.code}#request-demo`} aria-label={`Explore ${plan.name} with ${billing} billing`}>
+                Choose {plan.name} <ArrowRight aria-hidden="true" />
               </a>
               <ul className={styles.planIncludes}>
                 <li><Check aria-hidden="true" /><strong>Up to {plan.properties} properties</strong><span>per account</span></li>
@@ -72,7 +157,14 @@ export function PricingPage() {
             </article>
           ))}
         </div>
-        <p className={styles.priceNote}>All prices are in USD. Choose a plan to explore in your demo.</p>
+        <p className={styles.priceNote}>
+          {activeCurrency.code === "USD"
+            ? "Plans are priced in USD. Choose a plan to explore in your demo."
+            : <>Approximate {activeCurrency.code} amounts converted from USD prices. Plans are priced in USD.
+              {activeCurrency.updatedAt && ` Rates updated ${new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(activeCurrency.updatedAt))}.`}
+              {activeCurrency.source === "open" && <> <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">Rates by Exchange Rate API</a>.</>}
+            </>}
+        </p>
         <div className={styles.customPlan}>
           <div className={styles.customIntro}><span className={styles.customIcon}><Building2 aria-hidden="true" /></span><div><h2>More than 10 properties?</h2><p>Let’s shape a subscription around your portfolio.</p></div></div>
           <a href="/?plan=custom#request-demo" className="faq-hover-right">Discuss custom pricing <ArrowRight aria-hidden="true" /></a>

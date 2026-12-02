@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
 
-export function SiteHeader({ page = "home" }: { page?: "home" | "pricing" }) {
+export function SiteHeader({ page = "home", currencyControl }: { page?: "home" | "pricing"; currencyControl?: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [visible, setVisible] = useState(true);
   const [scrolled, setScrolled] = useState(false);
@@ -37,7 +37,7 @@ export function SiteHeader({ page = "home" }: { page?: "home" | "pricing" }) {
   }, [menuOpen]);
 
   return (
-    <header className={`siteHeader ${visible ? "" : "siteHeaderHidden"} ${scrolled ? "siteHeaderScrolled" : ""}`}
+    <header className={`siteHeader ${page === "pricing" ? "siteHeaderPricing" : ""} ${visible ? "" : "siteHeaderHidden"} ${scrolled ? "siteHeaderScrolled" : ""}`}
       style={{ backdropFilter: "blur(22px) saturate(1.35)", WebkitBackdropFilter: "blur(22px) saturate(1.35)" }}
       onFocusCapture={() => setVisible(true)}
       onKeyDown={(event) => {
@@ -61,6 +61,7 @@ export function SiteHeader({ page = "home" }: { page?: "home" | "pricing" }) {
           <a href={`${home}#resources`}>Resources</a>
         </nav>
         <div className="headerActions">
+          {page === "pricing" && currencyControl}
           <a className="textLink" href="/login">Sign in</a>
           <a className="primaryButton headerCta" href={`${home}#request-demo`}>Request a demo</a>
           <button ref={menuButton} className="menuButton" type="button"

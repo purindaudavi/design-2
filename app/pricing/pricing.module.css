@@ -10,6 +10,7 @@
 .billingSwitch button[aria-pressed="true"] { background: #fff; color: var(--sp-primary); box-shadow: 0 2px 8px #153b5a12; }
 .savingPill { display: inline-flex; align-items: center; gap: 8px; color: #1b7157; font-size: 12px; font-weight: 700; }
 .savingPill svg { width: 15px; height: 15px; transform: rotate(-30deg); }
+.currencyStatus { margin-top: 14px !important; color: #516c82 !important; font-size: 13px !important; }
 .plansSection { max-width: 1200px; }
 .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
 .plan { display: flex; flex-direction: column; min-width: 0; padding: 28px; border: 1px solid #dce6ef; border-radius: 24px; background: #fff; box-shadow: 0 10px 35px #193f5e06; }
@@ -36,6 +37,7 @@
 .planIncludes strong { color: var(--sp-primary); font-weight: 700; }
 .planIncludes li > span { color: #6c7a8b; font-size: 11px; }
 .priceNote { margin: 22px 0 28px; text-align: center; color: #718092; font-size: 12px; line-height: 1.7; }
+.priceNote a { color: var(--sp-accent); text-decoration: underline; text-underline-offset: 2px; }
 .customPlan { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 28px; border: 1px solid #dde7ef; border-radius: 19px; background: #eef4f9; }
 .customIntro { display: flex; align-items: center; gap: 16px; }
 .customIcon { display: grid; place-items: center; flex: 0 0 44px; height: 44px; border-radius: 13px; background: white; color: var(--sp-accent); }
@@ -97,8 +99,10 @@
   .customPlan > a { margin-left: 60px; flex-shrink: 1; }
   .included { padding-top: 60px; }
   .featureGrid { gap: 25px; }
-  .propertyCallout { flex-wrap: wrap; }
-  .propertyCallout a { margin-left: 54px; }
+  .propertyCallout { display: grid; grid-template-columns: 38px minmax(0, 1fr); column-gap: 16px; row-gap: 12px; }
+  .propertyCalloutIcon { grid-column: 1; grid-row: 1; }
+  .propertyCalloutCopy { grid-column: 2; grid-row: 1; }
+  .propertyCallout a { grid-column: 2; margin-left: 0; }
   .faq { grid-template-columns: 1fr; gap: 32px; padding-block: 65px; }
   .footerInner { flex-direction: column; text-align: center; }
 }
@@ -107,7 +111,6 @@
   .hero :global(.eyebrow) { font-size: 10px; letter-spacing: .08em; }
   .featureGrid { grid-template-columns: 1fr; }
   .sectionHeading { text-align: left; }
-  .propertyCallout a { margin-left: 0; }
   .customPlan > a { margin-left: 0; }
   .customPlan h2 { font-size: 16px; }
 }

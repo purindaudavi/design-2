@@ -32,6 +32,7 @@ import {
 
 import { countries } from "./countries";
 import { SiteHeader } from "./components/site-header";
+import { isDisplayCurrency, type DisplayCurrency } from "./pricing/currency";
 import { planEnquiryLabel, pricingPlans, type BillingPeriod } from "./pricing/plans";
 
 import {
@@ -114,6 +115,7 @@ const footerColumns = [
 export default function ChannelManagerLandingPage() {
   const [planInterest, setPlanInterest] = useState("");
   const [billingInterest, setBillingInterest] = useState<BillingPeriod>("monthly");
+  const [displayCurrencyInterest, setDisplayCurrencyInterest] = useState<DisplayCurrency>("USD");
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [country, setCountry] = useState<CountryCode>("LK");
@@ -124,6 +126,8 @@ export default function ChannelManagerLandingPage() {
     const plan = params.get("plan");
     if (plan === "custom" || pricingPlans.some((item) => item.id === plan)) setPlanInterest(plan || "");
     setBillingInterest(params.get("billing") === "yearly" ? "yearly" : "monthly");
+    const displayCurrency = params.get("displayCurrency");
+    if (isDisplayCurrency(displayCurrency)) setDisplayCurrencyInterest(displayCurrency);
   }, []);
 
   function submitDemoRequest(event: FormEvent<HTMLFormElement>) {
@@ -203,9 +207,10 @@ export default function ChannelManagerLandingPage() {
           <a className="demoExplore" href="#features">Prefer to look around first? Explore the modules <ArrowRight aria-hidden="true" /></a>
         </div>
         <form className="demoForm" id="request-demo" onSubmit={submitDemoRequest}>
-          {planInterest && <div className="pricingEnquiryNotice"><span>{planEnquiryLabel(planInterest, billingInterest)}</span><a href="/pricing">Change plan</a></div>}
+          {planInterest && <div className="pricingEnquiryNotice"><span>{planEnquiryLabel(planInterest, billingInterest)}{displayCurrencyInterest !== "USD" && ` · Viewed in ${displayCurrencyInterest}`}</span><a href="/pricing">Change plan</a></div>}
           <input type="hidden" name="subscriptionPlan" value={planInterest} />
           <input type="hidden" name="billingPeriod" value={planInterest && planInterest !== "custom" ? billingInterest : ""} />
+          <input type="hidden" name="displayCurrency" value={planInterest ? displayCurrencyInterest : ""} />
           <div className="formGrid">
             <label>
               <span className="fieldLabel">First name*</span>

@@ -836,6 +836,13 @@ button { cursor: pointer; }
   .headerActions { margin-left: auto; }
 }
 
+@media (max-width: 600px) {
+  .siteHeaderPricing .brandFullLogo { width: 118px; height: 50px; }
+  .siteHeaderPricing .headerInner { gap: 10px; }
+  .siteHeaderPricing .headerActions { gap: 8px; }
+  .siteHeaderPricing .menuButton { width: 38px; height: 38px; }
+}
+
 
 .faq-hover-right {
   display: inline-flex;
