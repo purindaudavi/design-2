@@ -864,3 +864,37 @@ button { cursor: pointer; }
     transition: none;
   }
 }
+
+/* =====================================================================================
+   Brand band (Dec 2026): navy footer opened by a row of band tiles, and band tiles as the
+   benefit card icons. The tiles read their colours from these --sk-* variables.
+   ===================================================================================== */
+.siteFooter, .benefits {
+  --sk-a-bg: #042b4c; --sk-a-fg: #ffffff;
+  --sk-b-bg: #eaf2fe; --sk-b-fg: #042b4c;
+  --sk-c-bg: #0868ef; --sk-c-fg: #cfe0fb;
+  --sk-d-bg: #ffffff; --sk-d-fg: #042b4c; --sk-d-off: #cfe0fb;
+  --sk-e-bg: #296ca3; --sk-e-fg: #ffffff;
+  --sk-f-bg: #cfe0fb; --sk-f-fg: #042b4c;
+}
+
+/* Benefit cards: a band tile in the icon box. The card lift and the blur on the other cards stay as they were. */
+.benefitCard .tileIconBox { width: 48px; height: 48px; overflow: hidden; border: 1px solid var(--sp-line); border-radius: 10px; background: none; }
+.benefitCard .tileIconBox svg { display: block; width: 100%; height: 100%; }
+
+/* Footer */
+.siteFooter { border-top: 0; padding-top: 48px; background: #042b4c; color: #fff; }
+.footerBand { display: block; width: 100%; height: 64px; }
+.siteFooter .footerTop { padding-block: 48px; }
+.footerWordmark { display: grid; gap: 12px; width: fit-content; color: #fff; }
+.footerWordmark svg { width: 160px; height: auto; }
+.footerWordmark span { color: #a9bcd3; font-size: 14px; font-weight: 600; }
+.siteFooter .footerBrand p { margin: 24px 0 0; color: #c7d5e4; font-size: 14px; }
+.siteFooter .footerLinks h3 { margin: 0 0 8px; color: #fff; }
+.siteFooter .footerLinks a { margin: 0; padding: 12px 0; color: #c7d5e4; font-size: 14px; line-height: 20px; }
+.siteFooter .footerLinks a:hover { color: #fff; }
+.siteFooter .footerBottom { align-items: center; padding-block: 12px; border-color: #1d4468; color: #c7d5e4; font-size: 13px; }
+.siteFooter .footerBottom a { display: inline-block; padding-block: 12px; color: #c7d5e4; }
+.siteFooter .footerBottom a:hover { color: #fff; }
+.siteFooter :focus-visible { outline: 2px solid #a9c9e6; outline-offset: 3px; }
+@media (max-width: 720px) { .siteFooter .footerBottom { align-items: flex-start; } }

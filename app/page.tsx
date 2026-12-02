@@ -32,32 +32,30 @@ import {
 
 import { countries } from "./countries";
 import { SiteHeader } from "./components/site-header";
+import { SiteFooter } from "./components/site-footer";
+import { TileIcon } from "./components/brand-band";
 import { isDisplayCurrency, type DisplayCurrency } from "./pricing/currency";
 import { planEnquiryLabel, pricingPlans, type BillingPeriod } from "./pricing/plans";
 
-import {
-  NetworkIcon,
-  WorkflowIcon,
-  CalendarIcon
-} from "./icons";
+import { NetworkIcon } from "./icons";
 
 const benefits = [
   {
-    icon: NetworkIcon,
-    title: "Centralize room and rate mappings",
-    copy: "Keep PMS room types, rate plans and channel identifiers organized in one workspace."
+    tile: "d",
+    title: "Room and rate mapping in one place",
+    copy: "Keep PMS room types, rate plans and channel IDs together in one workspace."
   },
   {
-    icon: CalendarIcon,
-    title: "Manage availability with fewer conflicts",
-    copy: "Review property inventory and stay dates before channel reservations enter daily operations."
+    tile: "c",
+    title: "Availability without double bookings",
+    copy: "Check inventory and stay dates for every channel before a booking reaches the front desk."
   },
   {
-    icon: WorkflowIcon,
-    title: "Connect bookings to your PMS workflow",
-    copy: "Move reservations into guest, front desk, invoicing and activity-record processes."
+    tile: "b",
+    title: "Channel bookings in your daily work",
+    copy: "Each booking goes straight to guests, the front desk, invoices and the activity log."
   }
-];
+] as const;
 
 const resources = [
   {
@@ -103,13 +101,6 @@ const faqs = [
     question: "How can I explore DMS for my hotel?",
     answer: "Use the Request a demo form above to enter your property details and the workflows you want to explore. This website is currently a preview; submitting the form saves the request in this browser only and does not yet send it to the DMS team."
   }
-];
-
-const footerColumns = [
-  { title: "Platform", links: ["Dashboard", "Front Desk", "Reservations", "Rooms & Rates"] },
-  { title: "Operations", links: ["Housekeeping", "Night Audit", "Financials", "Reports"] },
-  { title: "Distribution", links: ["Channel Manager", "Travel Agents", "Booking Engine"] },
-  { title: "Company", links: ["About", "Contact", "Pricing", "FAQ", "Request Demo", "Sign in"] }
 ];
 
 export default function ChannelManagerLandingPage() {
@@ -169,7 +160,7 @@ export default function ChannelManagerLandingPage() {
             <li><SprayCan aria-hidden="true" />Housekeeping</li>
             <li><ReceiptText aria-hidden="true" />Invoices</li>
             <li><BarChart3 aria-hidden="true" />Reports</li>
-            <li className="productHeroPreviewChip"><Network aria-hidden="true" />Channel manager <small>Preview</small></li>
+            <li><Network aria-hidden="true" />Channel manager</li>
           </ul>
         </div>
         <div className="productHeroStage">
@@ -319,9 +310,9 @@ export default function ChannelManagerLandingPage() {
       </section>
 
       <section className="benefits section" aria-label="Destination Management System benefits">
-        {benefits.map(({ icon: Icon, title, copy }) => (
+        {benefits.map(({ tile, title, copy }) => (
           <article className="benefitCard" key={title}>
-            <span className="smallIcon"><Icon /></span>
+            <span className="smallIcon tileIconBox"><TileIcon kind={tile} /></span>
             <h2>{title}</h2>
             <p>{copy}</p>
           </article>
@@ -542,27 +533,7 @@ export default function ChannelManagerLandingPage() {
         </div>
       </section>
 
-      <footer className="siteFooter">
-        <div className="footerTop section">
-          <div className="footerBrand">
-            <BrandLockup />
-            <p>Connect, manage and grow with one practical workspace for reservations, rooms, operations and connected distribution.</p>
-            <a className="primaryButton" href="#request-demo">Request a demo <ArrowRight /></a>
-          </div>
-          <div className="footerLinks">
-            {footerColumns.map((column) => (
-              <div key={column.title}>
-                <h3>{column.title}</h3>
-                {column.links.map((link) => <a href={link === "Pricing" ? "/pricing" : link === "FAQ" ? "#faq" : link === "Channel Manager" ? "#top" : "#features"} key={link}>{link}</a>)}
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="footerBottom section">
-          <span>© 2026 Destination Management System. Individual project preview.</span>
-          <div><a href="#top">Privacy</a><a href="#top">Terms</a><a href="#top">Cookies</a></div>
-        </div>
-      </footer>
+      <SiteFooter />
 
     </main>
   );
@@ -595,15 +566,6 @@ function HeroChannelWorkspace() {
         </div>
       </div>
     </figure>
-  );
-}
-
-function BrandLockup() {
-  return (
-    <a className="brand brandFull" href="#top" aria-label="Destination Management System home">
-      <img className="brandFullLogo" src="/assets/dms-full-logo.png" alt="" aria-hidden="true" />
-      <span className="srOnly">Destination Management System</span>
-    </a>
   );
 }
 
